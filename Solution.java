@@ -1,20 +1,27 @@
 public class Solution {
+    static void reverse(int[] arr, int start, int end) {
+        // Base case
+        if (start >= end) {
+            return;
+        }
+
+        // Swap elements
+        int temp = arr[start];
+        arr[start] = arr[end];
+        arr[end] = temp;
+
+        // Recursive call
+        reverse(arr, start + 1, end - 1);
+    }
+
     public static void main(String[] args) {
-        int[] arr = { 1, 2, 3, 5 };
-        int n = 5;
+        int[] arr = { 1, 2, 3, 4, 5 };
 
-        int xorAll = 0;
-        int xorArr = 0;
+        reverse(arr, 0, arr.length - 1);
 
-        for (int i = 1; i <= n; i++) {
-            xorAll ^= i;
-        }
-
+        // Print reversed array
         for (int num : arr) {
-            xorArr ^= num;
+            System.out.print(num + " ");
         }
-
-        int missing = xorAll ^ xorArr;
-        System.out.println(missing);
     }
 }
