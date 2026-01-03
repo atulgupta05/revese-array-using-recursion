@@ -1,10 +1,20 @@
-class Solution {
-    public int factorial(int n) {
-        // Base case
-        if (n == 0 || n == 1) {
-            return 1;
+public class Solution {
+    public static void main(String[] args) {
+        int[] arr = { 1, 2, 3, 5 };
+        int n = 5;
+
+        int xorAll = 0;
+        int xorArr = 0;
+
+        for (int i = 1; i <= n; i++) {
+            xorAll ^= i;
         }
-        // Recursive case
-        return n * factorial(n - 1);
+
+        for (int num : arr) {
+            xorArr ^= num;
+        }
+
+        int missing = xorAll ^ xorArr;
+        System.out.println(missing);
     }
 }
